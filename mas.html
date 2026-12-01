@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小入的心情卡片</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, sans-serif;}
+body{
+    background-color: #fffbf5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#start{
+    text-align: center;
+}
+.choice-wrap{
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.choice-btn{
+    padding: 16px 30px;
+    border: none;
+    border-radius: 20px;
+    background: #ffe6eb;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.choice-btn:hover{
+    background: #ffd2db;
+}
+.page{
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+.tip-text{
+    font-size: 17px;
+    color: #444;
+    line-height: 1.7;
+    text-align: center;
+}
+.return-btn{
+    margin-top: 32px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 999px;
+    background-color: #f9d6dd;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div id="start">
+    <div class="choice-wrap">
+        <button class="choice-btn" onclick="openHappy()">我今天很开心</button>
+        <button class="choice-btn" onclick="openSad()">我今天有点难过</button>
+    </div>
+</div>
+
+<div class="page" id="happyPage">
+    <div class="tip-text">小萱今天是不是很开心呀要不要和小入一起玩呀，小入一直在等你呀</div>
+    <button class="return-btn" onclick="backStart()">返回</button>
+</div>
+
+<div class="page" id="sadPage">
+    <div class="tip-text">小萱不要难过不开心，回头看看小入和同在呀，有什么不开心的一定要和我说呀，我会一直陪着你的</div>
+    <button class="return-btn" onclick="backStart()">返回</button>
+</div>
+
+<script>
+function openHappy(){
+    document.getElementById('start').style.display = "none";
+    document.getElementById('happyPage').style.display = "flex";
+}
+function openSad(){
+    document.getElementById('start').style.display = "none";
+    document.getElementById('sadPage').style.display = "flex";
+}
+function backStart(){
+    document.getElementById('start').style.display = "block";
+    document.getElementById('happyPage').style.display = "none";
+    document.getElementById('sadPage').style.display = "none";
+}
+</script>
+</body>
+</html>
